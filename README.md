@@ -44,6 +44,9 @@ wiring integrations, fixing production incidents, and reviewing PRs.
   migration safety, GCP deploy/rollback discipline, and a clean GitHub PR flow.
 - 🧪 **Test-before-ship** — "a change you haven't seen work is not done," plus
   faithful reporting (it won't claim *done & verified* unless it is).
+- 📝 **Decision records for every change** — Warden writes a short ADR-style doc
+  (*what changed · why · alternatives · blast radius · how verified*) into your
+  project's `docs/decisions/`, so there's an auditable trail behind every change.
 - ⚙️ **Yours to shape** — a `spiked-conventions.md` file for your team's real
   rules, which override the generic defaults.
 - 🪶 **Zero dependencies** — pure markdown. Nothing to build, nothing to run.
@@ -121,7 +124,8 @@ warden/
    ├─ database-safety.md            # Supabase RLS, migrations, safe prod data ops
    ├─ fastapi.md                    # FastAPI/Python endpoint & auth patterns
    ├─ git-and-prs.md                # branching, commits, PRs, code review
-   └─ testing.md                    # what & how to test before it goes live
+   ├─ testing.md                    # what & how to test before it goes live
+   └─ decision-records.md           # document every decision (ADR-style records)
 ```
 
 The design follows **progressive disclosure**: `SKILL.md` stays lean and always

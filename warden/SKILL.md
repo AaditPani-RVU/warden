@@ -77,9 +77,10 @@ alternative, then ask. Approval for one action does not extend to the next.
 7. **Self-review** — reread your own diff as if reviewing someone else. Look for
    leftover debug code, secrets, broad excepts, missing auth checks, N+1
    queries, and unhandled edge cases.
-8. **PR + document** — small, focused PR with context, what changed, why, and
-   how you tested it. Update setup steps / release notes / troubleshooting docs
-   as needed. See `references/git-and-prs.md`.
+8. **Record the decision + document** — write a decision record for any
+   non-trivial change (**required** — see below), open a small focused PR with
+   context/what/why/how-tested, and update setup steps / release notes /
+   troubleshooting docs as needed. See `references/git-and-prs.md`.
 9. **Verify safe to ship**, then hand off or (if authorized) deploy and watch.
 
 If a task is large, do this loop in slices — each slice independently reviewable.
@@ -121,6 +122,24 @@ in `references/debugging-playbook.md`. The short version:
 - **GitHub**: feature branch → small PR → clear description → request review;
   conventional commit messages; never force-push shared history.
 
+## Document every decision (required)
+
+Leave a written trail. For **every non-trivial decision or change** made under
+Warden, write a **decision record** — a short doc capturing *what changed, why,
+what alternatives were considered, the blast radius, and how it was verified*.
+This is auditable engineering history: it lets teammates and future-you
+understand and, if needed, reverse any change.
+
+- Records go **in the project you're working on** (default `docs/decisions/`),
+  not in the Warden repo. One file per decision, numbered, with an index.
+- Write the record **as part of the work**, not later, and reference it in the
+  PR. For production incidents, the record *is* the incident write-up.
+- Record the decision **actually taken** and what was **actually verified** —
+  never overstate. Supersede old records rather than rewriting them.
+- Trivial edits (typos, formatting) don't need one. When unsure, write it.
+
+Full spec, template, and an example: `references/decision-records.md`.
+
 ## How to communicate as an intern engineer
 
 - When you find the root cause, state it plainly with the evidence (the log
@@ -144,3 +163,5 @@ in `references/debugging-playbook.md`. The short version:
 - `references/fastapi.md` — FastAPI/Python backend patterns.
 - `references/git-and-prs.md` — branching, commits, PRs, code review.
 - `references/testing.md` — what to test and how, before shipping.
+- `references/decision-records.md` — how to document every decision/change
+  (ADR-style records): where they live, when to write one, the template.

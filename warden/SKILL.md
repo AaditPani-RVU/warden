@@ -5,9 +5,11 @@ description: >
   (FastAPI/Python backends, frontend, Supabase/Postgres, GitHub, Google Cloud).
   Invoke for building or changing APIs, endpoints, auth flows, database logic,
   UI, or integrations; for debugging production issues (API errors, CORS,
-  broken deploys, auth failures, bad data, downtime); and for reviewing PRs.
-  Enforces "don't break production," secrets hygiene, test-before-ship, small
-  reviewable changes, and clear documentation.
+  broken deploys, auth failures, bad data, downtime); and for code review —
+  reviewing PRs, branches, diffs, or uncommitted changes with evidence-backed,
+  severity-ranked findings (CodeRabbit/Copilot-style). Enforces "don't break
+  production," secrets hygiene, test-before-ship, small reviewable changes,
+  and clear documentation.
 ---
 
 # Warden — Safe Full-Stack Engineering
@@ -74,9 +76,10 @@ alternative, then ask. Approval for one action does not extend to the next.
 6. **Test before it goes live** — this is explicitly part of the job. Add/adjust
    tests, run them, and manually verify the happy path + the failure path.
    Never ship a fix you haven't seen work. See `references/testing.md`.
-7. **Self-review** — reread your own diff as if reviewing someone else. Look for
-   leftover debug code, secrets, broad excepts, missing auth checks, N+1
-   queries, and unhandled edge cases.
+7. **Self-review** — reread your own diff as if reviewing someone else, using
+   the review lenses in `references/code-review.md`. Look for leftover debug
+   code, secrets, broad excepts, missing auth checks, N+1 queries, and
+   unhandled edge cases.
 8. **Record the decision + document** — write a decision record for any
    non-trivial change (**required** — see below), open a small focused PR with
    context/what/why/how-tested, and update setup steps / release notes /
@@ -101,6 +104,31 @@ in `references/debugging-playbook.md`. The short version:
   that "works" without a known cause often just moves the bug.
 - **Add a regression test** so the same break can't return silently.
 - **Write it up**: symptom, root cause, fix, and how to detect it next time.
+
+## Code review mode — Warden as reviewer
+
+When asked to review a PR, branch, diff, or the working tree, switch from
+builder to reviewer and follow `references/code-review.md`. The short version:
+
+1. **Scope** the diff; skip lockfiles/generated files; group big diffs into
+   logical change groups.
+2. **Build context beyond the diff** — read the whole changed files, grep for
+   callers of changed symbols, check tests and recent history, load the team's
+   rules (`spiked-conventions.md`, repo conventions).
+3. **Analyze on multiple axes**: correctness, security, data safety, contract
+   breaks, error handling, async/concurrency, performance, tests, readability.
+4. **Verify before you post** — every finding needs a concrete failure
+   scenario and evidence (the code path, the caller list, a failing command).
+   Run linters/tests when available. Unverifiable hunches go in a separate
+   "please check" note, or get dropped.
+5. **Filter noise** — no formatter-style nits, no personal preference, no
+   blocking a PR on pre-existing issues (list those separately), ≤ ~5 nits.
+6. **Report**: summary → walkthrough → severity-ranked findings
+   (🔴 Blocking / 🟡 Should fix / 🔵 Nit / ❓ Question) with `file:line` and a
+   suggested fix → what was verified → verdict.
+
+Posting to GitHub is outward-facing: confirm first, comment-only — never
+approve or request changes on a human's behalf.
 
 ## Stack-specific quick checks
 
@@ -161,7 +189,10 @@ Full spec, template, and an example: `references/decision-records.md`.
 - `references/database-safety.md` — Supabase/Postgres, RLS, migrations, safe
   data operations, backups.
 - `references/fastapi.md` — FastAPI/Python backend patterns.
-- `references/git-and-prs.md` — branching, commits, PRs, code review.
+- `references/git-and-prs.md` — branching, commits, PRs.
+- `references/code-review.md` — the full review pipeline: context gathering,
+  multi-axis analysis, evidence-backed findings, severity, output format,
+  posting to GitHub.
 - `references/testing.md` — what to test and how, before shipping.
 - `references/decision-records.md` — how to document every decision/change
   (ADR-style records): where they live, when to write one, the template.

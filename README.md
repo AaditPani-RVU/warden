@@ -2,9 +2,9 @@
 
 # 🛡️ warden
 
-### A Claude Code skill that makes your AI pair-programmer ship like a careful senior engineer.
+### A Claude Code skill that makes your AI pair-programmer ship — and review code — like a careful senior engineer.
 
-*Security-first workflow, production guardrails, and a battle-tested debugging playbook — for full-stack work with **FastAPI · Python · Supabase · GCP · GitHub**.*
+*Security-first workflow, production guardrails, a battle-tested debugging playbook, and a CodeRabbit-style code-review pipeline — for full-stack work with **FastAPI · Python · Supabase · GCP · GitHub**.*
 
 ![Claude Code](https://img.shields.io/badge/Claude_Code-Skill-8A63D2)
 ![Platform](https://img.shields.io/badge/platform-macOS_·_Linux_·_Windows-informational)
@@ -40,6 +40,13 @@ wiring integrations, fixing production incidents, and reviewing PRs.
   thing at a time; never guess-and-patch.
 - 🔐 **A security checklist** baked into the workflow — input validation,
   secrets hygiene, authn/authz, CORS, injection, data exposure.
+- 🧾 **A full code-review mode** — point it at a PR, a branch, a diff, or your
+  working tree and it reviews the way CodeRabbit / Copilot code review do:
+  context beyond the diff (callers, tests, history, your team's rules),
+  multi-axis analysis, **evidence-backed findings only** (every issue comes
+  with a concrete failure scenario — no vibes), severity-ranked output
+  (🔴 blocking / 🟡 should-fix / 🔵 nit / ❓ question) with suggested fixes,
+  and optional posting to GitHub — comment-only, never approving for you.
 - 🧱 **Stack-specific guidance** — FastAPI/Python patterns, Supabase RLS &
   migration safety, GCP deploy/rollback discipline, and a clean GitHub PR flow.
 - 🧪 **Test-before-ship** — "a change you haven't seen work is not done," plus
@@ -110,7 +117,9 @@ changes, production debugging, PR reviews).
 - *"The `/api/users` endpoint returns 500 in prod — help me find the root cause."*
 - *"Add a POST endpoint to invite a teammate."*
 - *"This CORS error only happens from the deployed frontend."*
-- *"Review this PR before I merge it."*
+- *"Review PR #42 before I merge it."*
+- *"Review my uncommitted changes."*
+- *"Do a deep review of this branch and post the findings on the PR."*
 
 ## 📂 What's inside
 
@@ -123,7 +132,8 @@ warden/
    ├─ debugging-playbook.md         # full production-incident methodology
    ├─ database-safety.md            # Supabase RLS, migrations, safe prod data ops
    ├─ fastapi.md                    # FastAPI/Python endpoint & auth patterns
-   ├─ git-and-prs.md                # branching, commits, PRs, code review
+   ├─ git-and-prs.md                # branching, commits, PRs
+   ├─ code-review.md                # full review pipeline: context → evidence → severity-ranked findings
    ├─ testing.md                    # what & how to test before it goes live
    └─ decision-records.md           # document every decision (ADR-style records)
 ```

@@ -35,10 +35,17 @@ you build trust — make them easy to review and safe to merge.
 - No pushing to someone else's PR branch without asking.
 
 ## Reviewing others' PRs (part of the role)
+
+Full playbook: `references/code-review.md` — the review pipeline, severity
+levels, evidence rule, output format, and how to post to GitHub. Essentials:
+
 - Check correctness, security (auth, input, secrets), tests, and readability.
 - Verify claims: pull the branch and run it if the change is non-trivial.
+  Never post a finding without a concrete failure scenario and evidence.
 - Look specifically for: missing auth/authz, unvalidated input, leaked secrets,
   broad excepts, N+1 queries, breaking API/schema changes, missing tests.
 - Be specific and kind. Explain the "why," suggest a fix, distinguish blocking
   issues from nits.
-- Approve only what you understand and would be comfortable running in prod.
+- Approve only what you understand and would be comfortable running in prod —
+  and when acting as the AI reviewer, comment only; never approve or request
+  changes on a human's behalf.
